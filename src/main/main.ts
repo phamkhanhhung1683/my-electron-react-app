@@ -7,8 +7,12 @@ const createWindow = () => {
     height: 600
   })
 
-  win.loadFile('dist/index.html')
-  win.webContents.openDevTools()
+  if (app.isPackaged) {
+    win.loadFile('dist/index.html')
+  } else {
+    win.loadURL('http://localhost:5173')
+    win.webContents.openDevTools()
+  }
 }
 
 app.whenReady().then(() => {
